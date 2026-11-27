@@ -150,7 +150,10 @@ private fun GraphArea(state: AppState, graphData: GraphData, dispatch: Operation
                                 }
                             ) {
                                 TooltipSurface(containerColor = Color(0, 0, 0, 128)) {
-                                    Text(displaySkillNameZhTw(skill.name))
+                                    Text(
+                                        skill.effect?.invoke?.skill?.displayNameZhTw()
+                                            ?: displayOfficialSkillNameZhTw(skill.name)
+                                    )
                                 }
                             }
                         }

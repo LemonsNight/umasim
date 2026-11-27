@@ -1,6 +1,7 @@
 package io.github.mee1080.umasim.compose.pages.race
 
 import io.github.mee1080.umasim.race.data2.SkillData
+import io.github.mee1080.umasim.race.data2.skillDataMap2
 
 /**
  * 賽馬娘技能繁體中文（台服）顯示層 — 第二階段。
@@ -4610,3 +4611,19 @@ internal fun displaySkillNameZhTw(jaName: String): String = uniqueJaNameZhTw[jaN
 
 /** 顯示模擬器提示用語（notice / invokes.messages）；未收錄者回退日文。 */
 internal fun displayNoticeZhTw(text: String): String = noticePhraseZhTw[text] ?: text
+
+/**
+ * 只有名稱字串、但有官方繁中資料時的顯示名稱。
+ * 以技能 ID 為主鍵解析：ID 唯一、或重名技能譯名一致時才顯示繁中；
+ * 有歧義或未收錄時回退日文，不猜測譯名。
+ */
+internal fun displayOfficialSkillNameZhTw(jaName: String): String {
+    val skills = skillDataMap2[jaName].orEmpty()
+    if (skills.isEmpty()) return jaName
+    val translated = skills.map { skillNameZhTw[it.id] }
+    return when {
+        skills.size == 1 -> translated.single() ?: jaName
+        translated.all { it != null && it == translated.first() } -> translated.first()!!
+        else -> displaySkillNameZhTw(jaName)
+    }
+}

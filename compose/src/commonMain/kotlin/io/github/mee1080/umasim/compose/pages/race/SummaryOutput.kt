@@ -229,7 +229,7 @@ private fun SkillTable(summary: SimulationSummary) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("", Modifier.padding(4.dp))
                 summaries.forEach {
-                    Text(it.first, Modifier.padding(4.dp))
+                    Text(displayOfficialSkillNameZhTw(it.first), Modifier.padding(4.dp))
                 }
             }
             Table(

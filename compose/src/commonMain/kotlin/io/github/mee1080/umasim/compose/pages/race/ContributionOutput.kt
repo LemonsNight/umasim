@@ -66,12 +66,12 @@ fun ContributionOutput(state: AppState) {
                 Text("", Modifier.padding(4.dp))
                 results.forEach {
                     if (it.compareName == null) {
-                        Text(displaySkillNameZhTw(it.name), Modifier.padding(4.dp))
+                        Text(displayOfficialSkillNameZhTw(it.name), Modifier.padding(4.dp))
                     } else {
                         Column(Modifier.padding(horizontal = 4.dp)) {
                             Text(it.compareName + " ->", style = MaterialTheme.typography.labelSmall)
                             Text(
-                                displaySkillNameZhTw(it.name),
+                                displayOfficialSkillNameZhTw(it.name),
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier.align(Alignment.End),
                             )

@@ -20,6 +20,7 @@ fun Footer() {
     HorizontalDivider()
 
     Column {
+        QQGroupFooter()
         Row { Text("注意事項", style = MaterialTheme.typography.headlineSmall) }
         """
         あくまで目安。適当実装＆データの正確性が低いので参考までに。

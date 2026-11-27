@@ -4,6 +4,10 @@
 
 **在线预览（繁体中文界面）**：<https://lemonsnight.github.io/umasim/race/>
 
+**QQ群**：1049070239 · [点击链接加入群聊【繁中赛马娘交流群】](https://qm.qq.com/q/CXgLDONKIE)
+
+![繁中赛马娘交流群二维码](assets/qq_group_qrcode.jpg)
+
 原名：ウマ娘育成シミュレータ (umasim)（赛马娘养育模拟器）
 
 > 说明：本文件使用简体中文书写，但项目内的游戏内容已汉化为繁体中文。

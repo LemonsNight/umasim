@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.mee1080.umasim.compose.common.atoms.LabeledCheckbox
 import io.github.mee1080.umasim.compose.common.atoms.MyButton
-import io.github.mee1080.umasim.compose.common.atoms.SelectBox
+import io.github.mee1080.umasim.compose.common.atoms.SearchableSelectBox
 import io.github.mee1080.umasim.compose.common.parts.HideBlock
 import io.github.mee1080.umasim.compose.common.parts.NumberInput
 import io.github.mee1080.umasim.compose.common.parts.WithTooltip
@@ -207,14 +207,16 @@ private fun UniqueSkillSetting(
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            SelectBox(
-                charaList, charaName,
+            SearchableSelectBox(
+                items = charaList,
+                selectedItem = charaName,
                 onSelect = { dispatch(setCharaName(virtual, it)) },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text("角色") },
-                // 僅改變下拉選項的顯示文字；charaName / holder 內部值保持原始日文，
+                // 僅改變下拉選項的顯示與篩選文字；charaName / holder 內部值保持原始日文，
                 // charaToUniqueSkill / charaToEvoSkills 的查表邏輯不受影響。
                 itemToString = { displayCharaNameZhTw(it) },
+                filterText = { "${it} ${displayCharaNameZhTw(it)}" },
             )
             if (charaName != NOT_SELECTED) {
                 val uniqueSkill = charaToUniqueSkill[charaName]
